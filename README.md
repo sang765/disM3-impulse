@@ -2,6 +2,8 @@
 
 **Material You Discord theme for illogical-impulse (A.K.A end-4 dotfiles)**
 
+English · [Tiếng Việt](README_vi.md)
+
 `disM3-impulse` turns Discord into a Material You app that follows your
 wallpaper. It reads the same generated Material 3 palette that
 [`end-4/dots-hyprland`](https://github.com/end-4/dots-hyprland) uses for the
@@ -225,18 +227,9 @@ only used before the first successful render.
 ~/.local/share/disM3-impulse/scripts/uninstall.sh --remove-themes
 ```
 
-## Tiếng Việt (tóm tắt)
+## Tiếng Việt
 
-- Theme Discord Material You, lấy màu trực tiếp từ palette `matugen` của
-  `end-4/dots-hyprland`. Đổi hình nền → màu Discord đổi theo.
-- Cài đặt: `git clone ... && cd disM3-impulse && ./scripts/install.sh --client auto`,
-  hoặc chỉ định client: `--client vencord,betterdiscord,vesktop,equibop` (hoặc `all`),
-  sau đó bật theme trong Settings → Themes của Vencord / Equicord / BetterDiscord.
-- File màu: `~/.local/state/quickshell/user/generated/colors.json`.
-- Theo dõi tự động bằng `disM3-impulse-watch` (systemd user); có thể thêm hook
-  trong `post_process()` của `switchwall.sh` để đổi ngay lập tức.
-- Xem log: `journalctl --user -u disM3-impulse -f`.
-- Gỡ cài đặt: `./scripts/uninstall.sh --remove-themes`.
+Xem [README_vi.md](README_vi.md) để đọc toàn bộ hướng dẫn bằng tiếng Việt.
 
 ## License
 
