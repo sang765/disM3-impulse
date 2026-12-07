@@ -232,13 +232,25 @@ def build_token_remap(colors: dict[str, str], source_css: str) -> str:
 
     if not lines:
         return ""
+    # Discord repeats its token declarations on nested theme scopes (the app
+    # root, sidebar, guild rail, ...). A root-only override is inherited by
+    # those elements but loses to their own `.theme-dark` declarations, leaving
+    # stock #111214/#191a1e surfaces behind. Mirror every remapped token into
+    # those scopes; `html:root <class>` also wins the specificity tie.
+    scopes = ",\n".join(
+        ["html:root"]
+        + [
+            f"html:root .{name}"
+            for name in ("theme-dark", "theme-light", "theme-darker", "theme-midnight")
+        ]
+    )
     header = (
         "/* --------------------------------------------------------------------------\n"
         "   Discord token remap (generated from src/reference/discord-tokens-2026-12.json)\n"
         "   Reroutes Discord's own tonal scales onto Material You roles so every\n"
         "   component — known or not — follows the wallpaper palette.\n"
         "   -------------------------------------------------------------------------- */\n"
-        "html:root {\n"
+        f"{scopes} {{\n"
     )
     return header + "\n".join(lines) + "\n}\n"
 

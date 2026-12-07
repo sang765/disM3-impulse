@@ -216,7 +216,12 @@ EOF
 
   if systemctl --user show-environment >/dev/null 2>&1; then
     systemctl --user daemon-reload
-    systemctl --user enable --now disM3-impulse.service >/dev/null
+    systemctl --user enable disM3-impulse.service >/dev/null
+    # Restart even when the service was already running: the Python watcher
+    # keeps its imported generator code in memory, so a plain `enable --now`
+    # would let an old process overwrite the freshly installed theme with
+    # stale output after the config file changes.
+    systemctl --user restart disM3-impulse.service
     echo "[install] watcher enabled: systemctl --user status disM3-impulse"
   else
     echo "[install] systemd user session unavailable; start the watcher manually:"

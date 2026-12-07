@@ -80,7 +80,11 @@
 /* --------------------------------------------------------------------------
    3. Discord legacy design tokens (wide component coverage)
    -------------------------------------------------------------------------- */
-html:root {
+html:root,
+html:root .theme-dark,
+html:root .theme-light,
+html:root .theme-darker,
+html:root .theme-midnight {
   --background-primary: var(--md-sys-color-surface) !important;
   --background-secondary: var(--md-sys-color-surface-container-low) !important;
   --background-secondary-alt: var(--md-sys-color-surface-container) !important;
@@ -134,7 +138,11 @@ html:root {
 /* --------------------------------------------------------------------------
    4. Discord "visual refresh" semantic tokens (2025/2026 app shell)
    -------------------------------------------------------------------------- */
-html:root {
+html:root,
+html:root .theme-dark,
+html:root .theme-light,
+html:root .theme-darker,
+html:root .theme-midnight {
   --bg-base-lower: var(--md-sys-color-surface-container-lowest) !important;
   --bg-base-lowest: var(--md-sys-color-surface-container-lowest) !important;
   --bg-base-tertiary: var(--md-sys-color-surface-container) !important;
@@ -216,7 +224,11 @@ html:root {
 /* --------------------------------------------------------------------------
    6. Discord surface aliases (visual-refresh base/surface tiers)
    -------------------------------------------------------------------------- */
-html:root {
+html:root,
+html:root .theme-dark,
+html:root .theme-light,
+html:root .theme-darker,
+html:root .theme-midnight {
   --background-base-lowest: var(--md-sys-color-surface-container-lowest) !important;
   --background-base-lower: var(--md-sys-color-surface-container-lowest) !important;
   --background-base-low: var(--md-sys-color-surface-container-low) !important;
