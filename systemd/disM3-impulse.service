@@ -1,0 +1,13 @@
+[Unit]
+Description=disM3-impulse — sync Discord theme with illogical-impulse colors
+Documentation=https://github.com/sang765/disM3-impulse
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/disM3-impulse-watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

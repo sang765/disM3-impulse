@@ -1,0 +1,514 @@
+/* ==========================================================================
+   disM3-impulse — Material You theme for Discord
+   Companion theme for end-4/dots-hyprland (illogical-impulse)
+
+   This is the SOURCE stylesheet. It contains a static fallback M3 palette and
+   all styling rules. The generated theme file prepends a BD/Vencord meta
+   header and appends a :root block with live colors from the dotfiles.
+
+   Edit this file to change shapes/spacing. Do not edit the generated file.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Static fallback palette (Material 3 baseline, dark)
+   The generated palette appended at the end of the output file overrides it.
+   -------------------------------------------------------------------------- */
+:root {
+  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-on-primary: #381e72;
+  --md-sys-color-primary-container: #4f378b;
+  --md-sys-color-on-primary-container: #eaddff;
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #332d41;
+  --md-sys-color-secondary-container: #4a4458;
+  --md-sys-color-on-secondary-container: #e8def8;
+  --md-sys-color-tertiary: #efb8c8;
+  --md-sys-color-on-tertiary: #492532;
+  --md-sys-color-tertiary-container: #633b48;
+  --md-sys-color-on-tertiary-container: #ffd8e4;
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601c1a;
+  --md-sys-color-error-container: #7f1d1d;
+  --md-sys-color-on-error-container: #ffdeda;
+  --md-sys-color-background: #1b1b1f;
+  --md-sys-color-on-background: #e6e1e5;
+  --md-sys-color-surface: #1b1b1f;
+  --md-sys-color-surface-dim: #131317;
+  --md-sys-color-surface-bright: #3a3840;
+  --md-sys-color-surface-container-lowest: #0f0f13;
+  --md-sys-color-surface-container-low: #1d1b20;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
+  --md-sys-color-surface-variant: #49454f;
+  --md-sys-color-on-surface: #e6e1e5;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-inverse-surface: #e6e1e5;
+  --md-sys-color-inverse-on-surface: #322f35;
+  --md-sys-color-inverse-primary: #6750a4;
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+  --md-sys-color-shadow: #000000;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-surface-tint: #d0bcff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Shape / elevation tokens (Material 3)
+   -------------------------------------------------------------------------- */
+:root {
+  --dmi-radius-xs: 6px;
+  --dmi-radius-sm: 8px;
+  --dmi-radius-md: 12px;
+  --dmi-radius-lg: 16px;
+  --dmi-radius-xl: 24px;
+  --dmi-radius-pill: 999px;
+
+  --dmi-elevation-1: 0 1px 2px color-mix(in srgb, var(--md-sys-color-shadow) 32%, transparent),
+                     0 1px 3px 1px color-mix(in srgb, var(--md-sys-color-shadow) 16%, transparent);
+  --dmi-elevation-2: 0 2px 6px 2px color-mix(in srgb, var(--md-sys-color-shadow) 24%, transparent),
+                     0 4px 10px 4px color-mix(in srgb, var(--md-sys-color-shadow) 12%, transparent);
+  --dmi-elevation-3: 0 8px 24px 6px color-mix(in srgb, var(--md-sys-color-shadow) 32%, transparent);
+
+  --dmi-state-hover: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  --dmi-state-focus: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+  --dmi-state-pressed: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  --dmi-tonal-primary: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+  --dmi-tonal-secondary: color-mix(in srgb, var(--md-sys-color-secondary) 16%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Discord legacy design tokens (wide component coverage)
+   -------------------------------------------------------------------------- */
+:root {
+  --background-primary: var(--md-sys-color-surface);
+  --background-secondary: var(--md-sys-color-surface-container-low);
+  --background-secondary-alt: var(--md-sys-color-surface-container);
+  --background-tertiary: var(--md-sys-color-surface-container);
+  --background-accent: var(--md-sys-color-primary);
+  --background-floating: var(--md-sys-color-surface-container-high);
+  --background-mobile-primary: var(--md-sys-color-surface);
+  --background-mobile-secondary: var(--md-sys-color-surface-container-low);
+
+  --background-modifier-hover: var(--dmi-state-hover);
+  --background-modifier-active: var(--dmi-state-pressed);
+  --background-modifier-selected: var(--dmi-tonal-primary);
+
+  --text-normal: var(--md-sys-color-on-surface);
+  --text-muted: var(--md-sys-color-on-surface-variant);
+  --text-link: var(--md-sys-color-primary);
+  --header-primary: var(--md-sys-color-on-surface);
+  --header-secondary: var(--md-sys-color-on-surface-variant);
+  --channels-default: var(--md-sys-color-on-surface-variant);
+  --channeltextarea-background: var(--md-sys-color-surface-container-high);
+  --channeltextarea-placeholder: var(--md-sys-color-on-surface-variant);
+
+  --interactive-normal: var(--md-sys-color-on-surface-variant);
+  --interactive-hover: var(--md-sys-color-on-surface);
+  --interactive-active: var(--md-sys-color-on-surface);
+  --interactive-muted: var(--md-sys-color-outline);
+
+  --brand-experiment: var(--md-sys-color-primary);
+  --brand-experiment-560: var(--md-sys-color-primary);
+  --blurple: var(--md-sys-color-primary);
+
+  --scrollbar-auto-thumb: var(--md-sys-color-outline);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: var(--md-sys-color-outline);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-thin-thumb: var(--md-sys-color-outline-variant);
+  --scrollbar-thin-track: transparent;
+
+  --deprecated-card-bg: color-mix(in srgb, var(--md-sys-color-surface-container-low) 80%, transparent);
+  --deprecated-card-editable-bg: color-mix(in srgb, var(--md-sys-color-surface-container) 80%, transparent);
+  --deprecated-text-input-bg: var(--md-sys-color-surface-container-high);
+  --deprecated-text-input-border: var(--md-sys-color-outline-variant);
+  --deprecated-text-input-border-hover: var(--md-sys-color-outline);
+  --deprecated-text-input-border-active: var(--md-sys-color-primary);
+  --deprecated-color-sc-blurple: var(--md-sys-color-primary);
+
+  --status-danger: var(--md-sys-color-error);
+  --home-background: var(--md-sys-color-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. Discord "visual refresh" semantic tokens (2025/2026 app shell)
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-base-lower: var(--md-sys-color-surface-container-lowest);
+  --bg-base-lowest: var(--md-sys-color-surface-container-lowest);
+  --bg-base-tertiary: var(--md-sys-color-surface-container);
+  --bg-surface-raised: var(--md-sys-color-surface-container-high);
+  --bg-modifier-hover: var(--dmi-state-hover);
+  --bg-modifier-active: var(--dmi-state-pressed);
+  --bg-modifier-selected: var(--dmi-tonal-primary);
+  --channel-background-default: var(--md-sys-color-surface);
+  --channel-text-area-placeholder: var(--md-sys-color-on-surface-variant);
+  --channel-icon: var(--md-sys-color-on-surface-variant);
+  --app-frame-background: var(--md-sys-color-surface-container-lowest);
+  --app-frame-border: var(--md-sys-color-outline-variant);
+  --overlay-backdrop-lightbox: color-mix(in srgb, var(--md-sys-color-scrim) 88%, transparent);
+
+  --text-default: var(--md-sys-color-on-surface);
+  --text-strong: var(--md-sys-color-on-surface);
+  --text-muted: var(--md-sys-color-on-surface-variant);
+  --text-subtle: var(--md-sys-color-outline);
+  --text-link: var(--md-sys-color-primary);
+  --text-brand: var(--md-sys-color-primary);
+  --text-invert: var(--md-sys-color-inverse-on-surface);
+  --text-feedback-critical: var(--md-sys-color-error);
+
+  --icon-default: var(--md-sys-color-on-surface);
+  --icon-strong: var(--md-sys-color-on-surface);
+  --icon-muted: var(--md-sys-color-on-surface-variant);
+  --icon-subtle: var(--md-sys-color-outline);
+  --icon-link: var(--md-sys-color-primary);
+  --icon-brand: var(--md-sys-color-primary);
+  --icon-invert: var(--md-sys-color-inverse-on-surface);
+
+  --border-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
+  --border-muted: color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent);
+  --border-normal: var(--md-sys-color-outline-variant);
+  --border-strong: var(--md-sys-color-outline);
+  --border-focus: var(--md-sys-color-primary);
+  --border-feedback-critical: var(--md-sys-color-error);
+
+  --brand-500: var(--md-sys-color-primary);
+  --brand-560: var(--md-sys-color-primary);
+  --brand-530: var(--md-sys-color-primary);
+  --brand-460: var(--md-sys-color-primary);
+  --brand-95a: color-mix(in srgb, var(--md-sys-color-primary) 95%, transparent);
+  --brand-80a: color-mix(in srgb, var(--md-sys-color-primary) 80%, transparent);
+  --brand-40a: color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
+  --brand-20a: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+  --brand-10a: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+
+  --button-brand-bg: var(--md-sys-color-primary);
+  --button-brand-bg-hover: var(--md-sys-color-primary);
+  --button-brand-text: var(--md-sys-color-on-primary);
+  --button-border-radius: var(--dmi-radius-pill);
+  --button-border-radius-lg: var(--dmi-radius-pill);
+
+  --text-status-online: #81c995;
+  --text-status-idle: #fdd663;
+  --text-status-dnd: #f28b82;
+  --text-status-offline: #9aa0a6;
+}
+
+/* --------------------------------------------------------------------------
+   5. Global bits
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   6. App shell, guild rail and channel list
+   -------------------------------------------------------------------------- */
+[class*="appMount-"],
+[class*="app-"]:not([class*="appFrame-"]) {
+  background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+[class*="sidebar-"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+[class*="guilds-"] {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+[class*="guilds-"] [class*="guild-"],
+[class*="guilds-"] [class*="pill-"] {
+  border-radius: var(--dmi-radius-lg) !important;
+  transition: border-radius 160ms ease, background-color 160ms ease;
+}
+
+[class*="guilds-"] [class*="selected-"] {
+  background-color: var(--md-sys-color-primary-container) !important;
+  border-radius: var(--dmi-radius-md) !important;
+}
+
+[class*="guilds-"] [class*="unread-"]:not([class*="selected-"])::before {
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--dmi-radius-pill);
+}
+
+[class*="sidebar-"] [class*="channel-"],
+[class*="sidebar-"] [class*="interactive-"],
+[class*="privateChannel-"],
+[class*="categoryItem-"] {
+  border-radius: var(--dmi-radius-md) !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+[class*="sidebar-"] [class*="interactive-"]:hover,
+[class*="sidebar-"] [class*="channel-"]:hover,
+[class*="privateChannel-"]:hover {
+  background-color: var(--dmi-state-hover) !important;
+}
+
+[class*="sidebar-"] [class*="selected-"],
+[class*="sidebar-"] [class*="active-"] {
+  background-color: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+
+[class*="sidebar-"] [class*="selected-"] [class*="channelIcon-"],
+[class*="sidebar-"] [class*="selected-"] [class*="name-"],
+[class*="sidebar-"] [class*="active-"] [class*="name-"] {
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+
+/* Unread / mention indicators follow the dynamic primary color */
+[class*="unread-"]:not([class*="selected-"]) {
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+[class*="mention-"] [class*="badge-"],
+[class*="mentionCount-"] {
+  background-color: var(--md-sys-color-error) !important;
+  color: var(--md-sys-color-on-error) !important;
+  border-radius: var(--dmi-radius-pill) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Chat, messages and composer
+   -------------------------------------------------------------------------- */
+[class*="chatContent-"],
+[class*="chat-"] {
+  background-color: var(--md-sys-color-surface) !important;
+}
+
+[class*="message-"]:not([class*="messageContent-"]):not([class*="messageHeader-"]):not([class*="messageScroll-"]) {
+  border-radius: var(--dmi-radius-md) !important;
+  transition: background-color 100ms ease;
+}
+
+[class*="message-"]:not([class*="messageContent-"]):hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent) !important;
+}
+
+[class*="replyBar-"],
+[class*="thread-"] {
+  border-radius: var(--dmi-radius-md);
+}
+
+[class*="channelTextArea-"] {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--dmi-radius-lg) !important;
+  box-shadow: var(--dmi-elevation-1);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+[class*="channelTextArea-"]:focus-within {
+  border-color: var(--md-sys-color-primary) !important;
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary), var(--dmi-elevation-1);
+}
+
+[class*="channelTextArea-"] [contenteditable="true"] {
+  color: var(--md-sys-color-on-surface);
+  caret-color: var(--md-sys-color-primary);
+}
+
+[class*="typing-"] {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   8. Embeds, attachments, reactions, mentions
+   -------------------------------------------------------------------------- */
+[class*="embed-"],
+[class*="attachment-"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 3px solid var(--md-sys-color-primary) !important;
+  border-radius: var(--dmi-radius-md) !important;
+}
+
+[class*="reaction-"],
+[class*="reactionBtn-"] {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border: 1px solid transparent;
+  border-radius: var(--dmi-radius-pill) !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+[class*="reaction-"]:hover,
+[class*="reactionBtn-"]:hover {
+  background-color: var(--dmi-tonal-primary) !important;
+}
+
+[class*="reaction-"][class*="selected-"],
+[class*="reactionBtn-"][class*="active-"] {
+  background-color: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+[class*="mention-"]:not([class*="mentionCount-"]) {
+  background-color: var(--dmi-tonal-primary) !important;
+  color: var(--md-sys-color-primary) !important;
+  border-radius: var(--dmi-radius-xs) !important;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   9. Buttons, chips and inputs
+   -------------------------------------------------------------------------- */
+[class*="button-"],
+[class*="buttonContainer-"] {
+  border-radius: var(--dmi-radius-pill) !important;
+}
+
+[class*="lookFilled-"][class*="colorBrand-"],
+[class*="colorBrand-"][class*="button-"] {
+  background-color: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+}
+
+[class*="lookFilled-"][class*="colorBrand-"]:hover,
+[class*="colorBrand-"][class*="button-"]:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary)) !important;
+}
+
+[class*="lookOutlined-"],
+[class*="lookTonal-"] {
+  border-color: var(--md-sys-color-outline) !important;
+}
+
+[class*="input-"],
+[class*="textInput-"],
+[class*="select-"] {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--dmi-radius-md) !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+[class*="input-"]:focus-within,
+[class*="textInput-"]:focus-within {
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+[class*="switch-"] [class*="slider-"],
+[class*="checkbox-"] [class*="checkbox-"] {
+  border-radius: var(--dmi-radius-sm) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Popouts, menus, modals and tooltips
+   -------------------------------------------------------------------------- */
+[class*="popout-"],
+[class*="menu-"],
+[class*="tooltip-"],
+[class*="modal-"],
+[class*="dialog-"],
+[class*="card-"] {
+  background-color: var(--md-sys-color-surface-container) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--dmi-radius-lg) !important;
+  box-shadow: var(--dmi-elevation-2) !important;
+}
+
+[class*="contextMenu-"],
+[class*="dropdown-"] {
+  border-radius: var(--dmi-radius-md) !important;
+  box-shadow: var(--dmi-elevation-2) !important;
+}
+
+[class*="menuItem-"],
+[class*="selectOption-"] {
+  border-radius: var(--dmi-radius-sm) !important;
+}
+
+[class*="menuItem-"]:hover,
+[class*="selectOption-"]:hover {
+  background-color: var(--dmi-state-hover) !important;
+}
+
+[class*="userProfile-"] [class*="banner-"],
+[class*="profile-"] [class*="banner-"] {
+  background-color: var(--md-sys-color-primary-container) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Member list, voice, tabs and misc surfaces
+   -------------------------------------------------------------------------- */
+[class*="memberlist-"],
+[class*="members-"],
+[class*="threadList-"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+}
+
+[class*="member-"] {
+  border-radius: var(--dmi-radius-md) !important;
+  transition: background-color 120ms ease;
+}
+
+[class*="member-"]:hover {
+  background-color: var(--dmi-state-hover) !important;
+}
+
+[class*="voice-row-"],
+[class*="participant-"] {
+  border-radius: var(--dmi-radius-md) !important;
+}
+
+[class*="tabBar-"] [class*="tab-"],
+[class*="tab-"] {
+  border-radius: var(--dmi-radius-md) !important;
+}
+
+[class*="tab-"][class*="selected-"],
+[class*="tab-"][class*="active-"] {
+  background-color: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+
+[class*="divider-"],
+[class*="separator-"] {
+  background-color: var(--md-sys-color-outline-variant) !important;
+}
+
+[class*="scroller-"]::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--dmi-radius-pill);
+}
+
+[class*="scroller-"]::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   12. Optional touches (safe, low specificity)
+   -------------------------------------------------------------------------- */
+[class*="avatar-"] {
+  border-radius: 32% !important;
+}
+
+[class*="avatar-"][class*="status-"] {
+  box-shadow: 0 0 0 2px var(--md-sys-color-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
