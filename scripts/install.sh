@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install disM3-impulse, wire the theme into BetterDiscord/Vencord and start
-# the palette watcher. Safe to re-run: it updates existing files in place.
+# Install disM3-impulse, wire the theme into Discord clients and start the
+# palette watcher. Safe to re-run: it updates existing files in place.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,6 +13,7 @@ config_dir="$config_home/disM3-impulse"
 config_file="$config_dir/config.toml"
 service_dir="$config_home/systemd/user"
 
+theme_name="disM3-impulse.theme.css"
 client="auto"
 custom_dirs=()
 no_service=0
@@ -22,12 +23,21 @@ usage() {
 Usage: $(basename "$0") [options]
 
 Options:
-  --client NAME     vencord | betterdiscord | both | auto | none (default: auto)
-  --themes-dir DIR  Extra theme output directory (repeatable, or comma-separated)
-  --no-service      Do not enable the systemd user watcher
-  -h, --help        Show this help
+  --client NAME[,NAME...]  vencord | betterdiscord | vesktop | equibop |
+                           both | all | auto | none (default: auto)
+  --themes-dir DIR         Extra theme output directory (repeatable, or comma-separated)
+  --no-service             Do not enable the systemd user watcher
+  -h, --help               Show this help
 
-'auto' uses the theme directories that already exist, or Vencord if none do.
+Known theme folders:
+  vencord       \${VENCORD_USER_DATA_DIR:-$config_home/Vencord}/themes
+  betterdiscord $config_home/BetterDiscord/themes
+  vesktop       \${VENCORD_USER_DATA_DIR:-$config_home/vesktop}/themes
+  equibop       \${EQUICORD_USER_DATA_DIR:-$config_home/equibop}/themes
+
+'auto' picks every folder that already exists (falls back to Vencord).
+'both' is an alias for vencord,betterdiscord. 'all' selects all four clients.
+'none' installs the tooling without writing into a client theme folder.
 EOF
 }
 
@@ -45,10 +55,14 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-case "$client" in
-  auto|vencord|betterdiscord|both|none) ;;
-  *) echo "[install] error: invalid --client '$client'" >&2; exit 2 ;;
-esac
+valid_clients=" auto all both none vencord betterdiscord vesktop equibop "
+IFS=',' read -r -a requested_clients <<< "$client"
+for requested in "${requested_clients[@]}"; do
+  [[ "$valid_clients" == *" $requested "* ]] || {
+    echo "[install] error: invalid --client '$requested'" >&2
+    exit 2
+  }
+done
 
 python_bin="$(command -v python3 || true)"
 if [[ -z "$python_bin" ]]; then
@@ -66,44 +80,71 @@ chmod +x "$install_dir"/scripts/*.py "$install_dir"/scripts/*.sh
 # ---------------------------------------------------------------------------
 # 2. Decide where the generated CSS should live
 # ---------------------------------------------------------------------------
-vencord_dir="$config_home/Vencord/themes"
+vencord_dir="${VENCORD_USER_DATA_DIR:-$config_home/Vencord}/themes"
 bd_dir="$config_home/BetterDiscord/themes"
-primary_output=""
-extra_outputs=()
+vesktop_dir="${VENCORD_USER_DATA_DIR:-$config_home/vesktop}/themes"
+equibop_dir="${EQUICORD_USER_DATA_DIR:-$config_home/equibop}/themes"
 
-if [[ "$client" == "auto" ]]; then
-  if [[ -d "$vencord_dir" && -d "$bd_dir" ]]; then
-    primary_output="$vencord_dir/disM3-impulse.theme.css"
-    extra_outputs+=("$bd_dir/disM3-impulse.theme.css")
-  elif [[ -d "$bd_dir" ]]; then
-    primary_output="$bd_dir/disM3-impulse.theme.css"
-  elif [[ -d "$vencord_dir" ]]; then
-    primary_output="$vencord_dir/disM3-impulse.theme.css"
-  else
-    primary_output="$vencord_dir/disM3-impulse.theme.css"
+theme_dirs=()
+add_dir() {
+  local candidate="$1"
+  [[ -z "$candidate" ]] && return
+  candidate="${candidate/#\~/$HOME}"
+  local existing
+  for existing in "${theme_dirs[@]:-}"; do
+    [[ "$existing" == "$candidate" ]] && return
+  done
+  theme_dirs+=("$candidate")
+}
+
+if [[ "$client" == *"auto"* ]]; then
+  found=0
+  for candidate in "$vencord_dir" "$bd_dir" "$vesktop_dir" "$equibop_dir"; do
+    if [[ -d "$candidate" ]]; then
+      add_dir "$candidate"
+      found=1
+    fi
+  done
+  if [[ $found -eq 0 ]]; then
+    add_dir "$vencord_dir"
     echo "[install] no theme folder found; defaulting to Vencord: $vencord_dir"
   fi
-elif [[ "$client" == "vencord" ]]; then
-  primary_output="$vencord_dir/disM3-impulse.theme.css"
-elif [[ "$client" == "betterdiscord" ]]; then
-  primary_output="$bd_dir/disM3-impulse.theme.css"
-elif [[ "$client" == "both" ]]; then
-  primary_output="$vencord_dir/disM3-impulse.theme.css"
-  extra_outputs+=("$bd_dir/disM3-impulse.theme.css")
 fi
 
-for dir in "${custom_dirs[@]}"; do
-  [[ -z "$dir" ]] && continue
-  dir="${dir/#\~/$HOME}"
-  if [[ -z "$primary_output" ]]; then
-    primary_output="$dir/disM3-impulse.theme.css"
-  else
-    extra_outputs+=("$dir/disM3-impulse.theme.css")
-  fi
+for requested in "${requested_clients[@]}"; do
+  case "$requested" in
+    auto) ;; # handled above
+    all)
+      add_dir "$vencord_dir"
+      add_dir "$bd_dir"
+      add_dir "$vesktop_dir"
+      add_dir "$equibop_dir"
+      ;;
+    both)
+      add_dir "$vencord_dir"
+      add_dir "$bd_dir"
+      ;;
+    vencord) add_dir "$vencord_dir" ;;
+    betterdiscord) add_dir "$bd_dir" ;;
+    vesktop) add_dir "$vesktop_dir" ;;
+    equibop) add_dir "$equibop_dir" ;;
+    none) ;;
+  esac
 done
 
-if [[ -z "$primary_output" ]]; then
-  primary_output="$repo_root/disM3-impulse.theme.css"
+for dir in "${custom_dirs[@]:-}"; do
+  add_dir "$dir"
+done
+
+primary_output=""
+extra_outputs=()
+if [[ ${#theme_dirs[@]} -gt 0 ]]; then
+  primary_output="${theme_dirs[0]}/$theme_name"
+  for dir in "${theme_dirs[@]:1}"; do
+    extra_outputs+=("$dir/$theme_name")
+  done
+else
+  primary_output="$repo_root/$theme_name"
   echo "[install] no theme client selected; using repo output: $primary_output"
 fi
 
@@ -118,9 +159,11 @@ toml_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
   printf 'output = "%s"\n' "$(toml_escape "$primary_output")"
   printf 'colors_file = "%s"\n' "$(toml_escape "$state_home/quickshell/user/generated/colors.json")"
   printf 'extra_outputs = """\n'
-  for path in "${extra_outputs[@]}"; do
-    printf '%s\n' "$(toml_escape "$path")"
-  done
+  if (( ${#extra_outputs[@]} )); then
+    for path in "${extra_outputs[@]}"; do
+      printf '%s\n' "$(toml_escape "$path")"
+    done
+  fi
   printf '"""\n'
 } > "$config_file"
 
@@ -183,8 +226,10 @@ fi
 
 echo "[install] done."
 echo "  theme:    $primary_output"
-for path in "${extra_outputs[@]}"; do echo "  theme:    $path"; done
+if (( ${#extra_outputs[@]} )); then
+  for path in "${extra_outputs[@]}"; do echo "  theme:    $path"; done
+fi
 echo "  config:   $config_file"
 echo "  source:   $install_dir/src/theme.css (edit this, then re-run install.sh)"
 echo
-echo "Enable the theme in Discord: Vencord/BetterDiscord → Settings → Themes → disM3-impulse"
+echo "Enable the theme in your client's mod settings (Vencord / Equicord / BetterDiscord → Themes → disM3-impulse)"

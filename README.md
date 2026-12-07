@@ -12,7 +12,7 @@ changing a wallpaper changes Discord too.
 
 - 🎨 Full Material You palette: all 50 M3 color roles from `matugen`
 - 🔁 Dynamic color: updates automatically when you switch wallpapers
-- 🧩 Works with **Vencord** and **BetterDiscord** (including both at once)
+- 🧩 Works with **Vencord**, **BetterDiscord**, **Vesktop** and **Equibop** (multiple clients at once)
 - 🪟 Overrides both Discord's legacy tokens (`--background-primary`, …) and the
   newer *visual refresh* semantic tokens (`--text-default`, `--border-*`, …)
 - 🫧 M3 shape & elevation: tonal surfaces, state layers, rounded pills/cards,
@@ -49,7 +49,7 @@ roles onto Discord's own design tokens. The generated `:root` block is appended
 - `end-4/dots-hyprland` installed (or any setup that produces the same
   `colors.json` — see [Palette format](#palette-format))
 - `python3` ≥ 3.11
-- Vencord or BetterDiscord
+- A supported client: Vencord, BetterDiscord, Vesktop or Equibop
 - Optional: a systemd user session (for the auto-start watcher)
 
 ## Installation
@@ -60,12 +60,27 @@ cd disM3-impulse
 ./scripts/install.sh --client auto
 ```
 
-`--client` accepts `auto` (default), `vencord`, `betterdiscord`, `both`, or
-`none`. You can also point at a custom folder:
+`--client` accepts a comma-separated list of: `vencord`, `betterdiscord`,
+`vesktop`, `equibop`, plus the shorthands `auto` (default — every folder that
+already exists), `both` (`vencord,betterdiscord`), `all` (all four) and `none`.
 
 ```bash
-./scripts/install.sh --client vencord --themes-dir ~/.config/Vencord/themes
+./scripts/install.sh --client vesktop,equibop
+./scripts/install.sh --client all --no-service
 ```
+
+Known theme folders (override with `--themes-dir DIR`, repeatable):
+
+| Client | Theme folder |
+|:--|:--|
+| Vencord | `$XDG_CONFIG_HOME/Vencord/themes` |
+| BetterDiscord | `$XDG_CONFIG_HOME/BetterDiscord/themes` |
+| Vesktop | `$XDG_CONFIG_HOME/vesktop/themes` |
+| Equibop | `$XDG_CONFIG_HOME/equibop/themes` |
+
+Vesktop honours `VENCORD_USER_DATA_DIR` and Equibop honours
+`EQUICORD_USER_DATA_DIR`; the installer respects both when computing those
+paths (useful for Flatpak/portable installs).
 
 The installer will:
 
@@ -75,9 +90,10 @@ The installer will:
 4. render the theme once (using your current palette, or a sample fallback)
 5. enable the `disM3-impulse.service` systemd user unit (unless `--no-service`)
 
-Then enable the theme inside Discord:
+Then enable the theme in your client's mod settings:
 
-- **Vencord:** Settings → Vencord → Themes → toggle `disM3-impulse`
+- **Vencord / Vesktop:** Settings → Vencord → Themes → toggle `disM3-impulse`
+- **Equibop:** Settings → Equicord → Themes → toggle `disM3-impulse`
 - **BetterDiscord:** Settings → BetterDiscord → Themes → toggle `disM3-impulse`
 
 ## Dynamic color
@@ -214,7 +230,8 @@ only used before the first successful render.
 - Theme Discord Material You, lấy màu trực tiếp từ palette `matugen` của
   `end-4/dots-hyprland`. Đổi hình nền → màu Discord đổi theo.
 - Cài đặt: `git clone ... && cd disM3-impulse && ./scripts/install.sh --client auto`,
-  sau đó bật theme trong Vencord/BetterDiscord → Settings → Themes.
+  hoặc chỉ định client: `--client vencord,betterdiscord,vesktop,equibop` (hoặc `all`),
+  sau đó bật theme trong Settings → Themes của Vencord / Equicord / BetterDiscord.
 - File màu: `~/.local/state/quickshell/user/generated/colors.json`.
 - Theo dõi tự động bằng `disM3-impulse-watch` (systemd user); có thể thêm hook
   trong `post_process()` của `switchwall.sh` để đổi ngay lập tức.
