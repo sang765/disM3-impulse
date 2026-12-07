@@ -195,7 +195,9 @@ disM3-impulse-update
 ```
 
 Add your own CSS rules after the generated file if you only need a small
-tweak — Discord/BD load them after the theme.
+tweak — Discord/BD load them after the theme. Token overrides in this theme use
+`!important` (Discord defines its own tokens on `.theme-dark`), so use
+`!important` too if you want to override a token.
 
 ## Troubleshooting
 

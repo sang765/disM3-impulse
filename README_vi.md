@@ -192,7 +192,9 @@ disM3-impulse-update
 ```
 
 Nếu chỉ cần chỉnh nhỏ, bạn có thể thêm rule CSS của riêng mình vào sau file đã
-tạo — Discord/BD nạp chúng sau theme.
+tạo — Discord/BD nạp chúng sau theme. Lưu ý theme ghi đè token bằng `!important`
+(Discord tự định nghĩa token trên `.theme-dark`), nên rule của bạn cũng cần
+`!important` nếu muốn override một token.
 
 ## Xử lý sự cố
 

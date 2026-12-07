@@ -80,119 +80,119 @@
 /* --------------------------------------------------------------------------
    3. Discord legacy design tokens (wide component coverage)
    -------------------------------------------------------------------------- */
-:root {
-  --background-primary: var(--md-sys-color-surface);
-  --background-secondary: var(--md-sys-color-surface-container-low);
-  --background-secondary-alt: var(--md-sys-color-surface-container);
-  --background-tertiary: var(--md-sys-color-surface-container);
-  --background-accent: var(--md-sys-color-primary);
-  --background-floating: var(--md-sys-color-surface-container-high);
-  --background-mobile-primary: var(--md-sys-color-surface);
-  --background-mobile-secondary: var(--md-sys-color-surface-container-low);
+html:root {
+  --background-primary: var(--md-sys-color-surface) !important;
+  --background-secondary: var(--md-sys-color-surface-container-low) !important;
+  --background-secondary-alt: var(--md-sys-color-surface-container) !important;
+  --background-tertiary: var(--md-sys-color-surface-container) !important;
+  --background-accent: var(--md-sys-color-primary) !important;
+  --background-floating: var(--md-sys-color-surface-container-high) !important;
+  --background-mobile-primary: var(--md-sys-color-surface) !important;
+  --background-mobile-secondary: var(--md-sys-color-surface-container-low) !important;
 
-  --background-modifier-hover: var(--dmi-state-hover);
-  --background-modifier-active: var(--dmi-state-pressed);
-  --background-modifier-selected: var(--dmi-tonal-primary);
+  --background-modifier-hover: var(--dmi-state-hover) !important;
+  --background-modifier-active: var(--dmi-state-pressed) !important;
+  --background-modifier-selected: var(--dmi-tonal-primary) !important;
 
-  --text-normal: var(--md-sys-color-on-surface);
-  --text-muted: var(--md-sys-color-on-surface-variant);
-  --text-link: var(--md-sys-color-primary);
-  --header-primary: var(--md-sys-color-on-surface);
-  --header-secondary: var(--md-sys-color-on-surface-variant);
-  --channels-default: var(--md-sys-color-on-surface-variant);
-  --channeltextarea-background: var(--md-sys-color-surface-container-high);
-  --channeltextarea-placeholder: var(--md-sys-color-on-surface-variant);
+  --text-normal: var(--md-sys-color-on-surface) !important;
+  --text-muted: var(--md-sys-color-on-surface-variant) !important;
+  --text-link: var(--md-sys-color-primary) !important;
+  --header-primary: var(--md-sys-color-on-surface) !important;
+  --header-secondary: var(--md-sys-color-on-surface-variant) !important;
+  --channels-default: var(--md-sys-color-on-surface-variant) !important;
+  --channeltextarea-background: var(--md-sys-color-surface-container-high) !important;
+  --channeltextarea-placeholder: var(--md-sys-color-on-surface-variant) !important;
 
-  --interactive-normal: var(--md-sys-color-on-surface-variant);
-  --interactive-hover: var(--md-sys-color-on-surface);
-  --interactive-active: var(--md-sys-color-on-surface);
-  --interactive-muted: var(--md-sys-color-outline);
+  --interactive-normal: var(--md-sys-color-on-surface-variant) !important;
+  --interactive-hover: var(--md-sys-color-on-surface) !important;
+  --interactive-active: var(--md-sys-color-on-surface) !important;
+  --interactive-muted: var(--md-sys-color-outline) !important;
 
-  --brand-experiment: var(--md-sys-color-primary);
-  --brand-experiment-560: var(--md-sys-color-primary);
-  --blurple: var(--md-sys-color-primary);
+  --brand-experiment: var(--md-sys-color-primary) !important;
+  --brand-experiment-560: var(--md-sys-color-primary) !important;
+  --blurple: var(--md-sys-color-primary) !important;
 
-  --scrollbar-auto-thumb: var(--md-sys-color-outline);
-  --scrollbar-auto-track: transparent;
-  --scrollbar-auto-scrollbar-color-thumb: var(--md-sys-color-outline);
-  --scrollbar-auto-scrollbar-color-track: transparent;
-  --scrollbar-thin-thumb: var(--md-sys-color-outline-variant);
-  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: var(--md-sys-color-outline) !important;
+  --scrollbar-auto-track: transparent !important;
+  --scrollbar-auto-scrollbar-color-thumb: var(--md-sys-color-outline) !important;
+  --scrollbar-auto-scrollbar-color-track: transparent !important;
+  --scrollbar-thin-thumb: var(--md-sys-color-outline-variant) !important;
+  --scrollbar-thin-track: transparent !important;
 
-  --deprecated-card-bg: color-mix(in srgb, var(--md-sys-color-surface-container-low) 80%, transparent);
-  --deprecated-card-editable-bg: color-mix(in srgb, var(--md-sys-color-surface-container) 80%, transparent);
-  --deprecated-text-input-bg: var(--md-sys-color-surface-container-high);
-  --deprecated-text-input-border: var(--md-sys-color-outline-variant);
-  --deprecated-text-input-border-hover: var(--md-sys-color-outline);
-  --deprecated-text-input-border-active: var(--md-sys-color-primary);
-  --deprecated-color-sc-blurple: var(--md-sys-color-primary);
+  --deprecated-card-bg: color-mix(in srgb, var(--md-sys-color-surface-container-low) 80%, transparent) !important;
+  --deprecated-card-editable-bg: color-mix(in srgb, var(--md-sys-color-surface-container) 80%, transparent) !important;
+  --deprecated-text-input-bg: var(--md-sys-color-surface-container-high) !important;
+  --deprecated-text-input-border: var(--md-sys-color-outline-variant) !important;
+  --deprecated-text-input-border-hover: var(--md-sys-color-outline) !important;
+  --deprecated-text-input-border-active: var(--md-sys-color-primary) !important;
+  --deprecated-color-sc-blurple: var(--md-sys-color-primary) !important;
 
-  --status-danger: var(--md-sys-color-error);
-  --home-background: var(--md-sys-color-surface);
+  --status-danger: var(--md-sys-color-error) !important;
+  --home-background: var(--md-sys-color-surface) !important;
 }
 
 /* --------------------------------------------------------------------------
    4. Discord "visual refresh" semantic tokens (2025/2026 app shell)
    -------------------------------------------------------------------------- */
-:root {
-  --bg-base-lower: var(--md-sys-color-surface-container-lowest);
-  --bg-base-lowest: var(--md-sys-color-surface-container-lowest);
-  --bg-base-tertiary: var(--md-sys-color-surface-container);
-  --bg-surface-raised: var(--md-sys-color-surface-container-high);
-  --bg-modifier-hover: var(--dmi-state-hover);
-  --bg-modifier-active: var(--dmi-state-pressed);
-  --bg-modifier-selected: var(--dmi-tonal-primary);
-  --channel-background-default: var(--md-sys-color-surface);
-  --channel-text-area-placeholder: var(--md-sys-color-on-surface-variant);
-  --channel-icon: var(--md-sys-color-on-surface-variant);
-  --app-frame-background: var(--md-sys-color-surface-container-lowest);
-  --app-frame-border: var(--md-sys-color-outline-variant);
-  --overlay-backdrop-lightbox: color-mix(in srgb, var(--md-sys-color-scrim) 88%, transparent);
+html:root {
+  --bg-base-lower: var(--md-sys-color-surface-container-lowest) !important;
+  --bg-base-lowest: var(--md-sys-color-surface-container-lowest) !important;
+  --bg-base-tertiary: var(--md-sys-color-surface-container) !important;
+  --bg-surface-raised: var(--md-sys-color-surface-container-high) !important;
+  --bg-modifier-hover: var(--dmi-state-hover) !important;
+  --bg-modifier-active: var(--dmi-state-pressed) !important;
+  --bg-modifier-selected: var(--dmi-tonal-primary) !important;
+  --channel-background-default: var(--md-sys-color-surface) !important;
+  --channel-text-area-placeholder: var(--md-sys-color-on-surface-variant) !important;
+  --channel-icon: var(--md-sys-color-on-surface-variant) !important;
+  --app-frame-background: var(--md-sys-color-surface-container-lowest) !important;
+  --app-frame-border: var(--md-sys-color-outline-variant) !important;
+  --overlay-backdrop-lightbox: color-mix(in srgb, var(--md-sys-color-scrim) 88%, transparent) !important;
 
-  --text-default: var(--md-sys-color-on-surface);
-  --text-strong: var(--md-sys-color-on-surface);
-  --text-muted: var(--md-sys-color-on-surface-variant);
-  --text-subtle: var(--md-sys-color-outline);
-  --text-link: var(--md-sys-color-primary);
-  --text-brand: var(--md-sys-color-primary);
-  --text-invert: var(--md-sys-color-inverse-on-surface);
-  --text-feedback-critical: var(--md-sys-color-error);
+  --text-default: var(--md-sys-color-on-surface) !important;
+  --text-strong: var(--md-sys-color-on-surface) !important;
+  --text-muted: var(--md-sys-color-on-surface-variant) !important;
+  --text-subtle: var(--md-sys-color-outline) !important;
+  --text-link: var(--md-sys-color-primary) !important;
+  --text-brand: var(--md-sys-color-primary) !important;
+  --text-invert: var(--md-sys-color-inverse-on-surface) !important;
+  --text-feedback-critical: var(--md-sys-color-error) !important;
 
-  --icon-default: var(--md-sys-color-on-surface);
-  --icon-strong: var(--md-sys-color-on-surface);
-  --icon-muted: var(--md-sys-color-on-surface-variant);
-  --icon-subtle: var(--md-sys-color-outline);
-  --icon-link: var(--md-sys-color-primary);
-  --icon-brand: var(--md-sys-color-primary);
-  --icon-invert: var(--md-sys-color-inverse-on-surface);
+  --icon-default: var(--md-sys-color-on-surface) !important;
+  --icon-strong: var(--md-sys-color-on-surface) !important;
+  --icon-muted: var(--md-sys-color-on-surface-variant) !important;
+  --icon-subtle: var(--md-sys-color-outline) !important;
+  --icon-link: var(--md-sys-color-primary) !important;
+  --icon-brand: var(--md-sys-color-primary) !important;
+  --icon-invert: var(--md-sys-color-inverse-on-surface) !important;
 
-  --border-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent);
-  --border-muted: color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent);
-  --border-normal: var(--md-sys-color-outline-variant);
-  --border-strong: var(--md-sys-color-outline);
-  --border-focus: var(--md-sys-color-primary);
-  --border-feedback-critical: var(--md-sys-color-error);
+  --border-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 40%, transparent) !important;
+  --border-muted: color-mix(in srgb, var(--md-sys-color-outline-variant) 22%, transparent) !important;
+  --border-normal: var(--md-sys-color-outline-variant) !important;
+  --border-strong: var(--md-sys-color-outline) !important;
+  --border-focus: var(--md-sys-color-primary) !important;
+  --border-feedback-critical: var(--md-sys-color-error) !important;
 
-  --brand-500: var(--md-sys-color-primary);
-  --brand-560: var(--md-sys-color-primary);
-  --brand-530: var(--md-sys-color-primary);
-  --brand-460: var(--md-sys-color-primary);
-  --brand-95a: color-mix(in srgb, var(--md-sys-color-primary) 95%, transparent);
-  --brand-80a: color-mix(in srgb, var(--md-sys-color-primary) 80%, transparent);
-  --brand-40a: color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent);
-  --brand-20a: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
-  --brand-10a: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+  --brand-500: var(--md-sys-color-primary) !important;
+  --brand-560: var(--md-sys-color-primary) !important;
+  --brand-530: var(--md-sys-color-primary) !important;
+  --brand-460: var(--md-sys-color-primary) !important;
+  --brand-95a: color-mix(in srgb, var(--md-sys-color-primary) 95%, transparent) !important;
+  --brand-80a: color-mix(in srgb, var(--md-sys-color-primary) 80%, transparent) !important;
+  --brand-40a: color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent) !important;
+  --brand-20a: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent) !important;
+  --brand-10a: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent) !important;
 
-  --button-brand-bg: var(--md-sys-color-primary);
-  --button-brand-bg-hover: var(--md-sys-color-primary);
-  --button-brand-text: var(--md-sys-color-on-primary);
-  --button-border-radius: var(--dmi-radius-pill);
-  --button-border-radius-lg: var(--dmi-radius-pill);
+  --button-brand-bg: var(--md-sys-color-primary) !important;
+  --button-brand-bg-hover: var(--md-sys-color-primary) !important;
+  --button-brand-text: var(--md-sys-color-on-primary) !important;
+  --button-border-radius: var(--dmi-radius-pill) !important;
+  --button-border-radius-lg: var(--dmi-radius-pill) !important;
 
-  --text-status-online: #81c995;
-  --text-status-idle: #fdd663;
-  --text-status-dnd: #f28b82;
-  --text-status-offline: #9aa0a6;
+  --text-status-online: #81c995 !important;
+  --text-status-idle: #fdd663 !important;
+  --text-status-dnd: #f28b82 !important;
+  --text-status-offline: #9aa0a6 !important;
 }
 
 /* --------------------------------------------------------------------------
