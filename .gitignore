@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.tmp
+
+# Harvest working files (raw Discord scrape)
+.harvest/
+dmi-qa*.png

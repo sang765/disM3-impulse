@@ -14,11 +14,16 @@ changing a wallpaper changes Discord too.
 
 - 🎨 Full Material You palette: all 50 M3 color roles from `matugen`
 - 🔁 Dynamic color: updates automatically when you switch wallpapers
+- 🌐 **Full-coverage token remap**: ~2,000 of Discord's own color tokens
+  (tonal scales, opacity ramps, brand aliases) are rerouted onto M3 roles, so
+  even components the theme has never heard of follow your wallpaper
 - 🧩 Works with **Vencord**, **BetterDiscord**, **Vesktop** and **Equibop** (multiple clients at once)
 - 🪟 Overrides both Discord's legacy tokens (`--background-primary`, …) and the
   newer *visual refresh* semantic tokens (`--text-default`, `--border-*`, …)
 - 🫧 M3 shape & elevation: tonal surfaces, state layers, rounded pills/cards,
-  soft shadows, dynamic selection pills
+  soft shadows, dynamic selection pills — selectors generated from a live
+  Discord class harvest (`src/reference/`), resilient to Discord's hash
+  suffix rotation
 - 🪶 No dependencies beyond `python3` ≥ 3.11 — polling instead of inotify, so it
   works on any filesystem and in sandboxed setups
 

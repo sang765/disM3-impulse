@@ -214,132 +214,160 @@ html:root {
 }
 
 /* --------------------------------------------------------------------------
-   6. App shell, guild rail and channel list
+   6. Discord surface aliases (visual-refresh base/surface tiers)
    -------------------------------------------------------------------------- */
-[class*="appMount-"],
-[class*="app-"]:not([class*="appFrame-"]) {
-  background-color: var(--md-sys-color-surface-container-lowest);
+html:root {
+  --background-base-lowest: var(--md-sys-color-surface-container-lowest) !important;
+  --background-base-lower: var(--md-sys-color-surface-container-lowest) !important;
+  --background-base-low: var(--md-sys-color-surface-container-low) !important;
+  --background-base: var(--md-sys-color-surface-container) !important;
+  --background-base-higher: var(--md-sys-color-surface-container-high) !important;
+  --background-base-highest: var(--md-sys-color-surface-container-highest) !important;
+  --background-surface-lowest: var(--md-sys-color-surface-container-lowest) !important;
+  --background-surface-low: var(--md-sys-color-surface-container-low) !important;
+  --background-surface: var(--md-sys-color-surface-container) !important;
+  --background-surface-high: var(--md-sys-color-surface-container-high) !important;
+  --background-surface-higher: var(--md-sys-color-surface-container-high) !important;
+  --background-surface-highest: var(--md-sys-color-surface-container-highest) !important;
+  --app-frame-background: var(--md-sys-color-surface-container-lowest) !important;
+  --custom-channel-members-bg: var(--md-sys-color-surface-container-low) !important;
+  --background-message-highlight: var(--dmi-tonal-primary) !important;
+  --background-message-highlight-hover: var(--dmi-tonal-secondary) !important;
+  --background-message-automod: color-mix(in srgb, var(--md-sys-color-error-container) 60%, transparent) !important;
+  --background-mentioned: var(--dmi-tonal-primary) !important;
+  --background-mentioned-hover: var(--dmi-tonal-secondary) !important;
 }
 
-[class*="sidebar-"] {
-  background-color: var(--md-sys-color-surface-container-low) !important;
+/* --------------------------------------------------------------------------
+   7. App shell, guild rail and channel sidebar
+   -------------------------------------------------------------------------- */
+[class*="appMount_"],
+[class*="bg_"],
+[class*="layer_"][class*="baseLayer_"] {
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
 }
 
-[class*="guilds-"] {
-  background-color: var(--md-sys-color-surface-container) !important;
+[class*="guilds_"] {
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
 }
 
-[class*="guilds-"] [class*="guild-"],
-[class*="guilds-"] [class*="pill-"] {
+[class*="listItem_"] [class*="wrapper_"] {
   border-radius: var(--dmi-radius-lg) !important;
   transition: border-radius 160ms ease, background-color 160ms ease;
 }
 
-[class*="guilds-"] [class*="selected-"] {
-  background-color: var(--md-sys-color-primary-container) !important;
+[class*="listItem_"] [class*="selected_"] [class*="item_"] {
   border-radius: var(--dmi-radius-md) !important;
 }
 
-[class*="guilds-"] [class*="unread-"]:not([class*="selected-"])::before {
-  background-color: var(--md-sys-color-primary);
-  border-radius: var(--dmi-radius-pill);
+[class*="sidebar_"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
 }
 
-[class*="sidebar-"] [class*="channel-"],
-[class*="sidebar-"] [class*="interactive-"],
-[class*="privateChannel-"],
-[class*="categoryItem-"] {
+[class*="sidebar_"] [class*="link_"],
+[class*="sidebar_"] [class*="channel_"],
+[class*="privateChannels_"] [class*="channel_"],
+[class*="content_"] [class*="interactive_"] {
   border-radius: var(--dmi-radius-md) !important;
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-[class*="sidebar-"] [class*="interactive-"]:hover,
-[class*="sidebar-"] [class*="channel-"]:hover,
-[class*="privateChannel-"]:hover {
+[class*="sidebar_"] [class*="link_"]:hover,
+[class*="sidebar_"] [class*="channel_"]:hover {
   background-color: var(--dmi-state-hover) !important;
 }
 
-[class*="sidebar-"] [class*="selected-"],
-[class*="sidebar-"] [class*="active-"] {
+[class*="sidebar_"] [class*="selected_"],
+[class*="sidebar_"] [class*="modeSelected_"] {
   background-color: var(--md-sys-color-secondary-container) !important;
   color: var(--md-sys-color-on-secondary-container) !important;
 }
 
-[class*="sidebar-"] [class*="selected-"] [class*="channelIcon-"],
-[class*="sidebar-"] [class*="selected-"] [class*="name-"],
-[class*="sidebar-"] [class*="active-"] [class*="name-"] {
-  color: var(--md-sys-color-on-secondary-container) !important;
-}
-
-/* Unread / mention indicators follow the dynamic primary color */
-[class*="unread-"]:not([class*="selected-"]) {
-  color: var(--md-sys-color-on-surface) !important;
-}
-
-[class*="mention-"] [class*="badge-"],
-[class*="mentionCount-"] {
-  background-color: var(--md-sys-color-error) !important;
-  color: var(--md-sys-color-on-error) !important;
-  border-radius: var(--dmi-radius-pill) !important;
-}
-
 /* --------------------------------------------------------------------------
-   7. Chat, messages and composer
+   8. Chat, messages and composer
    -------------------------------------------------------------------------- */
-[class*="chatContent-"],
-[class*="chat-"] {
+[class*="chat_"],
+[class*="chatContent_"],
+[class*="messagesWrapper_"] {
   background-color: var(--md-sys-color-surface) !important;
 }
 
-[class*="message-"]:not([class*="messageContent-"]):not([class*="messageHeader-"]):not([class*="messageScroll-"]) {
+[class*="messageListItem_"],
+[class*="message_"][class*="cozyMessage_"] {
   border-radius: var(--dmi-radius-md) !important;
   transition: background-color 100ms ease;
 }
 
-[class*="message-"]:not([class*="messageContent-"]):hover {
+[class*="messageListItem_"]:hover {
   background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, transparent) !important;
 }
 
-[class*="replyBar-"],
-[class*="thread-"] {
-  border-radius: var(--dmi-radius-md);
-}
-
-[class*="channelTextArea-"] {
+[class*="channelTextArea_"] {
   background-color: var(--md-sys-color-surface-container-high) !important;
   border: 1px solid var(--md-sys-color-outline-variant) !important;
-  border-radius: var(--dmi-radius-lg) !important;
+  border-radius: var(--dmi-radius-xl) !important;
   box-shadow: var(--dmi-elevation-1);
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-[class*="channelTextArea-"]:focus-within {
+[class*="channelTextArea_"]:focus-within {
   border-color: var(--md-sys-color-primary) !important;
   box-shadow: 0 0 0 1px var(--md-sys-color-primary), var(--dmi-elevation-1);
 }
 
-[class*="channelTextArea-"] [contenteditable="true"] {
+[class*="channelTextArea_"] [class*="slateTextArea_"],
+[class*="channelTextArea_"] [contenteditable="true"] {
   color: var(--md-sys-color-on-surface);
   caret-color: var(--md-sys-color-primary);
 }
 
-[class*="typing-"] {
+[class*="typing_"] {
   color: var(--md-sys-color-on-surface-variant);
 }
 
 /* --------------------------------------------------------------------------
-   8. Embeds, attachments, reactions, mentions
+   9. Embeds, code, mentions and spoilers
    -------------------------------------------------------------------------- */
-[class*="embed-"],
-[class*="attachment-"] {
+[class*="embed_"] {
   background-color: var(--md-sys-color-surface-container-low) !important;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-left: 3px solid var(--md-sys-color-primary) !important;
   border-radius: var(--dmi-radius-md) !important;
 }
 
-[class*="reaction-"],
-[class*="reactionBtn-"] {
+[class*="attachment_"] {
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  border-radius: var(--dmi-radius-md) !important;
+}
+
+[class*="code_"],
+[class*="markup_"] code {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border-radius: var(--dmi-radius-sm) !important;
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+[class*="mention"] {
+  background-color: var(--dmi-tonal-primary) !important;
+  color: var(--md-sys-color-primary) !important;
+  border-radius: var(--dmi-radius-xs) !important;
+  font-weight: 600;
+}
+
+[class*="spoiler"] {
+  background-color: var(--md-sys-color-surface-container-highest) !important;
+  border-radius: var(--dmi-radius-xs) !important;
+}
+
+[class*="spoiler"][class*="hidden"] {
+  background-color: var(--md-sys-color-surface-container-highest) !important;
+}
+
+[class*="spoiler"]:not([class*="hidden"]):hover {
+  background-color: var(--md-sys-color-surface-container) !important;
+}
+
+[class*="reaction"] {
   background-color: var(--md-sys-color-surface-container-high) !important;
   border: 1px solid transparent;
   border-radius: var(--dmi-radius-pill) !important;
@@ -347,161 +375,146 @@ html:root {
   transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-[class*="reaction-"]:hover,
-[class*="reactionBtn-"]:hover {
+[class*="reaction"]:hover {
   background-color: var(--dmi-tonal-primary) !important;
 }
 
-[class*="reaction-"][class*="selected-"],
-[class*="reactionBtn-"][class*="active-"] {
+[class*="reaction"][class*="selected"],
+[class*="reaction"][class*="meReacted"] {
   background-color: var(--md-sys-color-primary-container) !important;
   border-color: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary-container) !important;
 }
 
-[class*="mention-"]:not([class*="mentionCount-"]) {
-  background-color: var(--dmi-tonal-primary) !important;
-  color: var(--md-sys-color-primary) !important;
-  border-radius: var(--dmi-radius-xs) !important;
-  font-weight: 600;
-}
-
 /* --------------------------------------------------------------------------
-   9. Buttons, chips and inputs
+   10. Menus, modals, popouts and tooltips
    -------------------------------------------------------------------------- */
-[class*="button-"],
-[class*="buttonContainer-"] {
-  border-radius: var(--dmi-radius-pill) !important;
-}
-
-[class*="lookFilled-"][class*="colorBrand-"],
-[class*="colorBrand-"][class*="button-"] {
-  background-color: var(--md-sys-color-primary) !important;
-  color: var(--md-sys-color-on-primary) !important;
-}
-
-[class*="lookFilled-"][class*="colorBrand-"]:hover,
-[class*="colorBrand-"][class*="button-"]:hover {
-  background-color: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary)) !important;
-}
-
-[class*="lookOutlined-"],
-[class*="lookTonal-"] {
-  border-color: var(--md-sys-color-outline) !important;
-}
-
-[class*="input-"],
-[class*="textInput-"],
-[class*="select-"] {
-  background-color: var(--md-sys-color-surface-container-high) !important;
+[class*="menu_"] {
+  background-color: var(--md-sys-color-surface-container) !important;
   border: 1px solid var(--md-sys-color-outline-variant) !important;
   border-radius: var(--dmi-radius-md) !important;
-  color: var(--md-sys-color-on-surface) !important;
+  box-shadow: var(--dmi-elevation-2) !important;
+  padding: 6px !important;
 }
 
-[class*="input-"]:focus-within,
-[class*="textInput-"]:focus-within {
-  border-color: var(--md-sys-color-primary) !important;
-}
-
-[class*="switch-"] [class*="slider-"],
-[class*="checkbox-"] [class*="checkbox-"] {
+[class*="menuItem_"] {
   border-radius: var(--dmi-radius-sm) !important;
 }
 
-/* --------------------------------------------------------------------------
-   10. Popouts, menus, modals and tooltips
-   -------------------------------------------------------------------------- */
-[class*="popout-"],
-[class*="menu-"],
-[class*="tooltip-"],
-[class*="modal-"],
-[class*="dialog-"],
-[class*="card-"] {
-  background-color: var(--md-sys-color-surface-container) !important;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--dmi-radius-lg) !important;
-  box-shadow: var(--dmi-elevation-2) !important;
-}
-
-[class*="contextMenu-"],
-[class*="dropdown-"] {
-  border-radius: var(--dmi-radius-md) !important;
-  box-shadow: var(--dmi-elevation-2) !important;
-}
-
-[class*="menuItem-"],
-[class*="selectOption-"] {
-  border-radius: var(--dmi-radius-sm) !important;
-}
-
-[class*="menuItem-"]:hover,
-[class*="selectOption-"]:hover {
+[class*="menuItem_"]:hover {
   background-color: var(--dmi-state-hover) !important;
 }
 
-[class*="userProfile-"] [class*="banner-"],
-[class*="profile-"] [class*="banner-"] {
-  background-color: var(--md-sys-color-primary-container) !important;
+[class*="modal_"],
+[class*="dialog_"],
+[class*="popout_"],
+[class*="userProfile_"] {
+  background-color: var(--md-sys-color-surface-container) !important;
+  border-radius: var(--dmi-radius-lg) !important;
+  box-shadow: var(--dmi-elevation-3) !important;
+}
+
+[class*="modal_"] [class*="footer_"],
+[class*="modal_"] [class*="content_"] {
+  background-color: transparent !important;
+}
+
+[class*="tooltipContent_"],
+[class*="tooltipBodyContainer_"],
+[class*="tooltip_"] {
+  background-color: var(--md-sys-color-inverse-surface) !important;
+  color: var(--md-sys-color-inverse-on-surface) !important;
+  border-radius: var(--dmi-radius-sm) !important;
+  box-shadow: var(--dmi-elevation-1) !important;
+}
+
+[class*="toast_"] {
+  background-color: var(--md-sys-color-inverse-surface) !important;
+  color: var(--md-sys-color-inverse-on-surface) !important;
+  border-radius: var(--dmi-radius-lg) !important;
 }
 
 /* --------------------------------------------------------------------------
-   11. Member list, voice, tabs and misc surfaces
+   11. People, voice, avatars and tabs
    -------------------------------------------------------------------------- */
-[class*="memberlist-"],
-[class*="members-"],
-[class*="threadList-"] {
+[class*="peopleList_"],
+[class*="members_"],
+[class*="memberList_"],
+[class*="threadList_"] {
   background-color: var(--md-sys-color-surface-container-low) !important;
 }
 
-[class*="member-"] {
+[class*="peopleListItem_"],
+[class*="member_"],
+[class*="voiceUser_"] {
   border-radius: var(--dmi-radius-md) !important;
   transition: background-color 120ms ease;
 }
 
-[class*="member-"]:hover {
+[class*="peopleListItem_"]:hover,
+[class*="member_"]:hover {
   background-color: var(--dmi-state-hover) !important;
 }
 
-[class*="voice-row-"],
-[class*="participant-"] {
+[class*="avatar_"],
+[class*="avatarDecoration_"] {
+  border-radius: 32% !important;
+}
+
+[class*="voiceSection_"] {
   border-radius: var(--dmi-radius-md) !important;
 }
 
-[class*="tabBar-"] [class*="tab-"],
-[class*="tab-"] {
+[class*="tabBar_"] [class*="item_"],
+[class*="tab_"] {
   border-radius: var(--dmi-radius-md) !important;
 }
 
-[class*="tab-"][class*="selected-"],
-[class*="tab-"][class*="active-"] {
+[class*="tab_"][class*="selected_"],
+[class*="tab_"][class*="active_"] {
   background-color: var(--md-sys-color-secondary-container) !important;
   color: var(--md-sys-color-on-secondary-container) !important;
 }
 
-[class*="divider-"],
-[class*="separator-"] {
+/* --------------------------------------------------------------------------
+   12. Controls, dividers and scrollbars
+   -------------------------------------------------------------------------- */
+[class*="checkbox_"],
+[class*="checkboxIndicator_"],
+[class*="radioIndicator_"],
+[class*="switchIndicator_"] {
+  border-radius: var(--dmi-radius-sm) !important;
+}
+
+[class*="divider_"],
+[class*="separator_"] {
   background-color: var(--md-sys-color-outline-variant) !important;
 }
 
-[class*="scroller-"]::-webkit-scrollbar-thumb {
+[class*="searchBar_"] {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  border-radius: var(--dmi-radius-pill) !important;
+}
+
+[class*="scroller_"]::-webkit-scrollbar-thumb,
+[class*="scrollable_"]::-webkit-scrollbar-thumb {
   background-color: var(--md-sys-color-outline-variant);
   border-radius: var(--dmi-radius-pill);
 }
 
-[class*="scroller-"]::-webkit-scrollbar-track {
+[class*="scroller_"]::-webkit-scrollbar-track,
+[class*="scrollable_"]::-webkit-scrollbar-track {
   background-color: transparent;
 }
 
-/* --------------------------------------------------------------------------
-   12. Optional touches (safe, low specificity)
-   -------------------------------------------------------------------------- */
-[class*="avatar-"] {
-  border-radius: 32% !important;
+[class*="unreadMentionsBar_"] {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  border-radius: var(--dmi-radius-md) !important;
 }
 
-[class*="avatar-"][class*="status-"] {
-  box-shadow: 0 0 0 2px var(--md-sys-color-surface);
+[class*="banner_"] {
+  border-radius: var(--dmi-radius-md) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,11 +13,16 @@ mỗi khi palette thay đổi — nghĩa là đổi hình nền thì Discord cũ
 
 - 🎨 Palette Material You đầy đủ: 49 role màu M3 từ `matugen`
 - 🔁 Dynamic color: tự động cập nhật khi bạn đổi hình nền
+- 🌐 **Remap token toàn diện**: ~2.000 token màu của Discord (thang tonal,
+  thang opacity, alias brand) được dẫn thẳng về role M3 — kể cả component mà
+  theme chưa từng biết cũng theo màu hình nền của bạn
 - 🧩 Hỗ trợ **Vencord**, **BetterDiscord**, **Vesktop** và **Equibop** (cùng lúc nhiều client)
 - 🪟 Ghi đè cả token cũ của Discord (`--background-primary`, …) lẫn token semantic
   mới (*visual refresh*: `--text-default`, `--border-*`, …)
 - 🫧 Shape & elevation theo M3: surface tonal, state layer, bo góc pill/card,
-  shadow mềm, selection pill theo màu động
+  shadow mềm, selection pill theo màu động — selector sinh từ dữ liệu class
+  harvest thật của Discord (`src/reference/`), chịu được việc Discord xoay
+  vòng hash hậu tố class
 - 🪶 Không cần gì ngoài `python3` ≥ 3.11 — dùng polling thay vì inotify nên chạy
   được trên mọi filesystem và cả môi trường sandbox
 
