@@ -133,6 +133,12 @@ html:root .theme-midnight {
 
   --status-danger: var(--md-sys-color-error) !important;
   --home-background: var(--md-sys-color-surface) !important;
+
+  /* Mention / unread count badges: solid MD3 error surface, and the count
+     text uses the matching "on" role so contrast always follows the bg. */
+  --badge-critical-background: var(--md-sys-color-error) !important;
+  --badge-critical-text: var(--md-sys-color-on-error) !important;
+  --badge-critical-border: var(--md-sys-color-error) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -438,6 +444,25 @@ html:root .theme-midnight {
   color: var(--md-sys-color-inverse-on-surface) !important;
   border-radius: var(--dmi-radius-sm) !important;
   box-shadow: var(--dmi-elevation-1) !important;
+
+  /* Tooltip sits on the inverse (bright) surface, so flip the text/icon
+     tokens to the inverse palette. Without this, children that carry their
+     own color (e.g. the guild name in the server tooltip) keep using
+     on-surface and end up light-on-light. */
+  --text-default: var(--md-sys-color-inverse-on-surface) !important;
+  --text-strong: var(--md-sys-color-inverse-on-surface) !important;
+  --text-muted: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 72%, transparent) !important;
+  --text-subtle: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 56%, transparent) !important;
+  --header-primary: var(--md-sys-color-inverse-on-surface) !important;
+  --header-secondary: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 80%, transparent) !important;
+  --icon-default: var(--md-sys-color-inverse-on-surface) !important;
+  --icon-strong: var(--md-sys-color-inverse-on-surface) !important;
+  --icon-muted: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 72%, transparent) !important;
+  --icon-subtle: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 56%, transparent) !important;
+  --interactive-normal: var(--md-sys-color-inverse-on-surface) !important;
+  --interactive-active: var(--md-sys-color-inverse-on-surface) !important;
+  --interactive-hover: var(--md-sys-color-inverse-on-surface) !important;
+  --interactive-muted: color-mix(in srgb, var(--md-sys-color-inverse-on-surface) 56%, transparent) !important;
 }
 
 [class*="toast_"] {
@@ -523,6 +548,16 @@ html:root .theme-midnight {
   background-color: var(--md-sys-color-primary-container) !important;
   color: var(--md-sys-color-on-primary-container) !important;
   border-radius: var(--dmi-radius-md) !important;
+}
+
+/* Mention / unread count badge (server rail, top bar, DM list).
+   Background is the MD3 error surface and the count text picks the matching
+   "on" role, so it always contrasts with whatever background it sits on. */
+[class*="numberBadge_"] {
+  background-color: var(--md-sys-color-error) !important;
+  color: var(--md-sys-color-on-error) !important;
+  border-radius: var(--dmi-radius-pill) !important;
+  box-shadow: var(--dmi-elevation-1);
 }
 
 [class*="banner_"] {

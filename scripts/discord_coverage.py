@@ -138,7 +138,8 @@ def _scale_color(name: str, ref: dict, colors: dict[str, str]) -> str | None:
 
     if family in _FAMILY_MIX:
         low, high = _FAMILY_MIX[family]
-        hsl = ref["hsl"].get(f"{name[2:]}-hsl")
+        # Reference stores triplets WITH the leading dashes: "--primary-560-hsl".
+        hsl = ref["hsl"].get(f"--{name[2:]}-hsl")
         if not hsl:
             # Some brand-side tokens (e.g. --blurple-50) have no declared
             # "-hsl" triplet anywhere in the CSSOM. Fall back to using the
