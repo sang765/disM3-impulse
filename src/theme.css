@@ -324,8 +324,18 @@ html:root .theme-midnight {
   background-color: var(--md-sys-color-surface-container-high) !important;
   border: 1px solid var(--md-sys-color-outline-variant) !important;
   border-radius: var(--dmi-radius-xl) !important;
+  /* Inner layers paint their own background; clip them to the outer
+     rounding so the focus ring isn't poked through at the corners. */
+  overflow: hidden;
   box-shadow: var(--dmi-elevation-1);
   transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+[class*="channelTextArea_"] [class*="inner_"],
+[class*="channelTextArea_"] [class*="textArea_"],
+[class*="channelTextArea_"] [class*="slateContainer_"],
+[class*="channelTextArea_"] [class*="buttonContainer_"] {
+  border-radius: var(--dmi-radius-xl) !important;
 }
 
 [class*="channelTextArea_"]:focus-within {
