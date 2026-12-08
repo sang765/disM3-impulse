@@ -21,7 +21,7 @@ VERSION = "1.1.0"
 
 META_HEADER = """/**
  * @name disM3-impulse
- * @author disM3-impulse contributors
+ * @author sang765 and contributors
  * @version {version}
  * @description Material You Discord theme for illogical-impulse (end-4 dotfiles)
  * @source https://github.com/sang765/disM3-impulse
